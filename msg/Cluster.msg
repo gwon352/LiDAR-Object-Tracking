@@ -1,0 +1,10 @@
+int32 id
+geometry_msgs/Point center
+geometry_msgs/Vector3 size
+geometry_msgs/Point min_point
+geometry_msgs/Point max_point
+geometry_msgs/Vector3 velocity
+uint32 point_count
+uint32 age
+uint32 missed_frames
+bool confirmed

@@ -1,0 +1,33 @@
+<launch>
+    <node pkg="lidar_pkg" type="lidar_clustering.py" name="lidar_clustering" output="screen">
+        <param name="ransac_threshold" value="0.40" />
+        <param name="min_cluster_size" value="5" />
+        <param name="min_samples" value="3" />
+        <param name="cluster_selection_epsilon" value="0.20" />
+
+        <param name="roi_x_min" value="-15.0" />
+        <param name="roi_x_max" value="15.0" />
+        <param name="roi_y_min" value="-6.0" />
+        <param name="roi_y_max" value="6.0" />
+        <param name="roi_z_min" value="-5.0" />
+        <param name="roi_z_max" value="5.0" />
+
+        <param name="lidar_topic" value="/velodyne_points" />
+
+        <!-- Kalman multi-object tracking -->
+        <param name="association_distance" value="1.5" />
+        <param name="size_cost_weight" value="0.25" />
+        <param name="min_confirmed_hits" value="3" />
+        <param name="max_missed_frames" value="5" />
+        <param name="process_noise" value="2.0" />
+        <param name="measurement_noise" value="0.20" />
+        <param name="tracking_nominal_dt" value="0.10" />
+        <param name="tracking_max_dt" value="0.50" />
+
+        <!-- Compensate ego motion when /odom is available. -->
+        <param name="use_odom_tracking" value="true" />
+        <param name="odom_topic" value="/odom" />
+        <param name="lidar_offset_x" value="0.0" />
+        <param name="lidar_offset_y" value="0.0" />
+    </node>
+</launch>
